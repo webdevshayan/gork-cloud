@@ -1,0 +1,23 @@
+# node / vercel
+node_modules/
+.vercel/
+.env
+.env*
+*.log
+
+# flutter / android build artifacts (per-app ignores also exist)
+apps/app/build/
+apps/app/.dart_tool/
+apps/app/.flutter-plugins*
+apps/app/android/.gradle/
+apps/app/android/key.properties
+*.keystore
+*.jks
+
+# local brain state
+apps/mind/data/
+
+# secrets never enter git
+.secrets/
+
+.DS_Store

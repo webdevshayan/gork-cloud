@@ -1,0 +1,16 @@
+{
+  "name": "gork-mind",
+  "version": "1.0.0",
+  "private": true,
+  "description": "gork mind \u2014 the proactive, never-forgetting brain, hosted on Vercel serverless. `node server.js` runs the same brain locally for development.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^0.27.0"
+  }
+}

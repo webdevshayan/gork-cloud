@@ -1,0 +1,178 @@
+import 'package:flutter/material.dart';
+
+import '../services/locator.dart';
+import '../services/projects_store.dart';
+import '../widgets/glass.dart';
+import 'projects_screen.dart' show showProjectEditor, ProjectDetailScreen;
+import '../constants/design_tokens.dart';
+
+/// Projects tab: projects are FOLDERS — each folder holds its own chats and
+/// shared resources (files, images, notes). This surface lists the folders;
+/// tapping one opens the workspace detail where chats and resources live.
+class ProjectsSurface extends StatelessWidget {
+  const ProjectsSurface({super.key, this.onOpenChat, this.onAfterPush});
+
+  /// Called when the user opens (or creates) a chat inside a project —
+  /// hosts push ChatPage with it.
+  final ValueChanged<String>? onOpenChat;
+
+  /// Fires after an internal push returns, so hosts can refresh counts.
+  final VoidCallback? onAfterPush;
+
+  Future<void> _push(BuildContext context, Widget screen) async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+    onAfterPush?.call();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final projects = Locator.projects.all();
+    if (projects.isEmpty) {
+      return _EmptyProjects(
+          onCreate: () async {
+        await showProjectEditor(context);
+        onAfterPush?.call();
+      });
+    }
+    return ListView(
+      key: const ValueKey('projects-folder-list'),
+      padding: const EdgeInsets.all(16),
+      children: [
+        for (final project in projects)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: _FolderCard(
+              project: project,
+              onTap: () => _push(
+                context,
+                ProjectDetailScreen(projectId: project.id, onOpenChat: onOpenChat),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// A folder card in the projects list: folder glyph, title, and what is
+/// inside (chats / files / images).
+class _FolderCard extends StatelessWidget {
+  const _FolderCard({required this.project, required this.onTap});
+
+  final Project project;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      key: ValueKey('folder-${project.id}'),
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: GlassColors.fill,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: GlassColors.border),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.folder_outlined, size: 26, color: GlassColors.text),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    project.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: GlassColors.text,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${project.chats.length} chats · '
+                    '${project.files.length} files · '
+                    '${project.images.length} images',
+                    style: TextStyle(fontSize: 13, color: GlassColors.textDim),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right, size: 20, color: GlassColors.textDim),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _EmptyProjects extends StatelessWidget {
+  const _EmptyProjects({required this.onCreate});
+
+  final VoidCallback onCreate;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: GlassContainer(
+        radius: 28,
+        opacity: 0.45,
+        width: MediaQuery.of(context).size.width - 32,
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.folder_outlined, size: 28, color: GlassColors.text),
+            const SizedBox(height: 12),
+            Text(
+              'No projects yet',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+                color: GlassColors.text,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Projects are folders that hold chats, notes, files and '
+              'images for one goal.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 14, color: GlassColors.textDim),
+            ),
+            const SizedBox(height: 16),
+            GlassContainer(
+              radius: 30,
+              opacity: 0.35,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              child: GestureDetector(
+                key: const ValueKey('create-project'),
+                behavior: HitTestBehavior.opaque,
+                onTap: onCreate,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.add, size: 18, color: GlassColors.text),
+                    SizedBox(width: 8),
+                    Text(
+                      'Create a project',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: GlassColors.text,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
