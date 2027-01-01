@@ -48,7 +48,7 @@ the transcript from the Data API.
    - `.../auth/youtube.readonly`
    - `.../auth/youtube.force-ssl`
 5. **Test users** step → add your own Gmail address (while the app is in
-   testing, only these users can sign in — that is exactly what you want).
+   testing, only these users can sign in, that is exactly what you want).
 
 ## 4. Create the OAuth client (3 minutes)
 
@@ -78,7 +78,7 @@ credentials.json**. The app:
 1. checks the file is really Cloud Console credentials (OAuth client or
    service account),
 2. POSTs it once to the VPS over your configured VPS URL + token,
-3. shows the verdict — *"Credentials sealed on the VPS"* — which is a
+3. shows the verdict — *"Credentials sealed on the VPS"*, which is a
    **status boolean**; the server does not have an endpoint that returns
    the secret, ever.
 
@@ -116,10 +116,10 @@ systemd unit pattern (Restart=always).
   (`client_secret`, `private_key`, `*_token`, `api_key`…) has those
   values replaced with `[REDACTED]` before echoing, logging or storing
   errors.
-- The client can only ask *"is it stored?"* — `GET /v1/credentials/google/status`
+- The client can only ask *"is it stored?"*, `GET /v1/credentials/google/status`
   answers `has_client_json: true/false` + the seal type. There is no
   read-back endpoint.
-- Server logs contain method + path only — never bodies, never auth
+- Server logs contain method + path only, never bodies, never auth
   headers.
 
 ## 9. YouTube ingestion on the VPS

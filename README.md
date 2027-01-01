@@ -30,7 +30,7 @@ hosted mind URL + shared secret, and the mind stays up around the clock.
 
 The app code differs from upstream in exactly three help strings that no
 longer advertise a Termux daemon. Everything else — chat, agent, memory,
-projects, tasks, panels, integrations, vault, the ambient backdrop — is the
+projects, tasks, panels, integrations, vault, the ambient backdrop, is the
 upstream code, unchanged.
 
 ## Repo layout

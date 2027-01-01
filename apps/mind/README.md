@@ -20,9 +20,9 @@ On top of the contract it adds the mind layer:
 - **Append-only lifetime journal** — every chat turn, task run, tool call,
   browser op, proactive decision and self-invocation is journalled with a
   timestamp *before* anything else happens; compaction never deletes events.
-- **Curated core** — facts (`remember`) and goals (`set_goal`) the agent
+- **Curated core**, facts (`remember`) and goals (`set_goal`) the agent
   keeps about the user and itself, capped and ranked, always injected.
-- **Retrieval** — pure-JS TF-IDF-lite over the whole journal (no embedding
+- **Retrieval**, pure-JS TF-IDF-lite over the whole journal (no embedding
   API needed) + recency boost, injected into every single LLM call alongside
   the core facts, open goals and a recency window. The agent literally
   cannot "forget": its past is in its context.
