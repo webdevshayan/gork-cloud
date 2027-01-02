@@ -21,3 +21,10 @@ apps/mind/data/
 .secrets/
 
 .DS_Store
+
+# secrets & local state — fleet standard (audit 2027-01-02)
+*.p12
+*.pem
+id_rsa*
+.aws/
+!.env.example
